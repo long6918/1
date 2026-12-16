@@ -297,7 +297,11 @@ function download(name,text){var b=new Blob([text],{type:'application/json;chars
 /* ---------- 归一化 ---------- */
 function normOptions(v){
   if(!v)return [];
-  if(Array.isArray(v))return v.map(function(x,i){return {label:String.fromCharCode(65+i),text:String(x)}});
+  if(Array.isArray(v))return v.map(function(x,i){
+    // 兼容「导出全部题库 JSON」的内部结构 [{label,text}]
+    if(x&&typeof x==='object')return {label:String(x.label||String.fromCharCode(65+i)).toUpperCase(),text:String(x.text==null?'':x.text)};
+    return {label:String.fromCharCode(65+i),text:String(x)};
+  });
   if(typeof v==='object')return Object.keys(v).sort().map(function(k){return {label:String(k).toUpperCase(),text:String(v[k])}});
   return [];
 }
@@ -372,7 +376,11 @@ function parseText(txt){
       if(!L.trim())return;
       if(part==='answer'){o.answer.push(L.trim());return}
       if(part==='exp'){o.explanation.push(L.trim());return}
-      if(part==='opt'){o.explanation.push(L.trim());return}
+      if(part==='opt'){
+        if(o.options.length)o.options[o.options.length-1].text+='\n'+L.trim();
+        else o.question.push(L.trim());
+        return;
+      }
       o.question.push(L.trim());
     });
     var optObj={};o.options.forEach(function(x){optObj[x.label]=x.text});
@@ -400,6 +408,8 @@ function parseAny(text,name){
 
 /* ---------- 判分 ---------- */
 function strictNorm(s){return String(s==null?'':s).trim().replace(/\s+/g,' ')}
+/* 仅忽略首尾标点，仍区分大小写：容忍导出时选项带的分号，又不会把 Person.java / person.java 混为一谈 */
+function trimPunct(s){return strictNorm(s).replace(/^[;；.,，。:：、!！?？]+|[;；.,，。:：、!！?？]+$/g,'')}
 function equivSet(vals,q){
   var s={};
   function addLabel(L){
@@ -414,7 +424,7 @@ function equivSet(vals,q){
     addText(str);
     if(q.options)q.options.forEach(function(o){
       var ot=strictNorm(o.text),st=strictNorm(str);
-      if(ot===st)addLabel(o.label);
+      if(ot===st||(trimPunct(ot)&&trimPunct(ot)===trimPunct(st)))addLabel(o.label);
       else if(q.type==='judge'&&normAns(ot)===normAns(st)&&normAns(ot).length<=2)addLabel(o.label);
     });
   });
@@ -503,7 +513,7 @@ function renderQuiz(){
   $('qChapter').textContent=q.chapter||'';
   $('qChapter').classList.toggle('hidden',!q.chapter);
   $('qNo').textContent=(state.idx+1)+' / '+state.order.length;
-  $('sessionInfo').textContent=state.mode==='exam'?'模拟测验 · 交卷后可看解析':'进度自动保存';
+  $('sessionInfo').textContent=state.mode==='exam'?'模拟测验 · 共 '+state.order.length+' 题，提交后即时判分':'进度自动保存';
   $('qStem').innerHTML=rich(q.question);
   $('qOpts').innerHTML='';$('qFill').innerHTML='';$('qResult').innerHTML='';
 
@@ -739,8 +749,15 @@ if(!state.questions.length){
 if(state.questions.length&&(state.bankVer||1)<BANK_VER){
   var fresh=preload();
   if(fresh.length){
-    state.questions=fresh.map(normalize);state.bankVer=BANK_VER;save();
-    toast('题库已更新：补上 15 道题的答案');
+    // 只升级内置题库；用户自己导入的题库不被覆盖
+    var looksBuiltIn=state.questions[0]&&fresh[0]&&
+      state.questions[0].question===String(fresh[0].question||'').trim();
+    if(looksBuiltIn){
+      state.questions=fresh.map(normalize);
+      if(state.order.length!==state.questions.length){state.order=state.questions.map(function(q,i){return i});state.idx=0}
+      save();toast('题库已更新到 v'+BANK_VER+'，作答记录保留');
+    }
+    state.bankVer=BANK_VER;save();
   }
 }
 if(state.questions.length&&state.view!=='wrong'&&state.view!=='import'){
