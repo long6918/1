@@ -4,7 +4,7 @@
 
 ## 在线使用
 
-- 打开分享链接即可使用，无需注册登录；任何人、任何设备（手机 / 平板 / 电脑）都能访问。
+- 已发布的在线地址：**https://java-quiz-practice-59979.app.workbuddy.host/?sharecode=LRXGKXI5HK** ，无需注册登录；任何人、任何设备（手机 / 平板 / 电脑）都能访问。
 - 也可以在仓库 **Settings → Pages → Deploy from a branch → master / root** 开启 GitHub Pages，之后访问 `https://long6918.github.io/1/`。
 - 每个人的**作答记录、错题本、正确率都只存在自己浏览器的 localStorage 里**，互相独立，换设备或清理浏览器数据会重置。题库本身是内置在网页里的静态内容。
 
