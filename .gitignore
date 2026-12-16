@@ -361,3 +361,13 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# --- Java 作业刷题项目 ---
+# 发布工具生成的应用记录与本地工作区数据，不入库
+*.genie
+.workbuddy/
+# 作业原件（含题目与答案），避免误推到公开仓库
+*.docx
+# 本地运行产物
+.DS_Store
+node_modules/
