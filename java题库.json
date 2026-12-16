@@ -131,7 +131,7 @@
   "answer": [
    "A"
   ],
-  "explanation": "",
+  "explanation": "编译 Java 源文件要用 javac 文件名.java，且 Java 对文件名大小写敏感：公有类名是 Person，源文件必须是 Person.java，所以只有 A 正确。D 的 person.java 大小写不符会找不到文件；B 缺 .java 扩展名；C 的 .class 是编译后的字节码，运行才用 java Person。选项末尾的分号是导出时带上的格式，不影响判断。",
   "chapter": "01_java入门-理论巩固"
  },
  {
