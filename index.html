@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Java 作业刷题 · 在线练习</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Java刷题">
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <style>
 :root{
@@ -872,6 +877,17 @@ if(state.questions.length&&state.view!=='wrong'&&state.view!=='import'){
     if(state.idx>0||Object.keys(state.answers).length)toast('已恢复上次进度 · 第 '+(state.idx+1)+' 题');
   }
 }else render();
+// 注册离线兜底：打开过一次后，网关 502/403 或断网时仍能从缓存打开
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+  try{
+    navigator.serviceWorker.register('sw.js').then(function(){
+      // 注册成功后把当前页面主动存一份，避免首次 install 预热被网关拦截
+      if(window.caches) caches.open('cx-quiz-shell-v1').then(function(c){
+        return fetch('./index.html').then(function(r){ if(r&&r.ok) return c.put('./index.html',r.clone()); }).catch(function(){});
+      }).catch(function(){});
+    }).catch(function(){});
+  }catch(e){}
+}
 })();
 </script>
 </body>

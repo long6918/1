@@ -1,0 +1,15 @@
+{
+  "name": "Java 作业刷题 · 在线练习",
+  "short_name": "Java刷题",
+  "description": "把学习通作业变成可反复练习的题库，进度自动保存、支持断点续做",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f7fb",
+  "theme_color": "#4f46e5",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
