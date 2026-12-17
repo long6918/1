@@ -5,8 +5,8 @@
 ## 在线使用
 
 - **主地址（推荐）：https://long6918.github.io/1/** —— GitHub Pages 静态托管，无需 sharecode、无需注册登录，手机 / 平板 / 电脑直接打开，不受原托管网关 502 影响。仓库为 public，题目与答案可被公开访问/索引，请遵守课程版权规定。
-- 备用地址（WorkBuddy 发布应用）：https://java-quiz-practice-59979.app.workbuddy.host/?sharecode=LRXGKXI5HK 。**必须带末尾 `?sharecode=LRXGKXI5HK`**，只打开域名会返回 403「链接不完整」；该网关偶发 502，刷新或稍等重试即可。
-- 偶尔打不开是托管网关抖动（502），刷新或稍等重试即可。已内置 **Service Worker 离线兜底**：只要成功打开过一次，之后即使网关 502、403 或断网，浏览器也会从本地缓存秒开页面（网络恢复时自动取最新版）。手机上可用浏览器菜单「添加到主屏幕」当 App 用。
+- 原 WorkBuddy 应用链接（`https://java-quiz-practice-59979.app.workbuddy.host/?sharecode=LRXGKXI5HK`）因托管网关频繁 502、且发布环境不可用，已**取消发布**，不再保留旧版本，现在统一使用上面的 Pages 地址。若日后发布环境恢复，重新部署即可得到新版（链接可能变化）。
+- 已内置 **Service Worker 离线兜底**：只要成功打开过一次，之后即使网关 502、403 或断网，浏览器也会从本地缓存秒开页面（网络恢复时自动取最新版）。手机上可用浏览器菜单「添加到主屏幕」当 App 用。
 - 彻底不依赖网络的办法是直接双击本仓库的 `index.html`（单文件、功能完全一致）。
 - 也可以在仓库 **Settings → Pages** 管理该站点（Source：Deploy from a branch → `master` / `root`）；推送到 master 后会自动重新构建。
 - 每个人的**作答记录、错题本、正确率都只存在自己浏览器的 localStorage 里**，互相独立。题库本身是内置在网页里的静态内容。
