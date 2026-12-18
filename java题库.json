@@ -1156,7 +1156,7 @@
  },
  {
   "type": "essay",
-  "question": "class Outt {\n  public static void main(String args[]) {\n   String k=result();\n  System.out.println(k) ;\n   }\n  public result() {\n  return \"沉着冷静，考试才能取得好成绩！\";\n  }",
+  "question": "class Outt {\n  public static void main(String args[]) {\n   String k=result();\n  System.out.println(k) ;\n   }\n  public ______ result() {\n  return \"沉着冷静，考试才能取得好成绩！\";\n  }",
   "options": [],
   "answer": [
    "static String"
@@ -1166,7 +1166,7 @@
  },
  {
   "type": "essay",
-  "question": "import java.io.*\n  class Test_1 {\n  private double x;\n   private double y;\n   Test_1(double x, double y) {\n   ; \n   ; \n   }\n  public static void main(String[] args) {\n  Test_1 k=new Tes_1(2.2, 7.8);\n  System.out.println(k.x+ \" \"+k.y );\n  }\n  }",
+  "question": "import java.io.*\n  class Test_1 {\n  private double x;\n   private double y;\n   Test_1(double x, double y) {\n   ______\n   ______\n   }\n  public static void main(String[] args) {\n  Test_1 k=new Tes_1(2.2, 7.8);\n  System.out.println(k.x+ \" \"+k.y );\n  }\n  }",
   "options": [],
   "answer": [
    "this.x = x; 和 this.y = y;"
@@ -1176,7 +1176,7 @@
  },
  {
   "type": "essay",
-  "question": "class First{\n  public void function() {\n   System.out.println(\"Good Luck!\"); \n  }\n  }\n  \n  public class B {\n  public static void main(String args[]){\n   .function();\n  }\n  }",
+  "question": "class First{\n  public void function() {\n   System.out.println(\"Good Luck!\"); \n  }\n  }\n  \n  public class B {\n  public static void main(String args[]){\n   ______.function();\n  }\n  }",
   "options": [],
   "answer": [
    "new First()"
@@ -1186,7 +1186,7 @@
  },
  {
   "type": "essay",
-  "question": "class ______{\n   String name;\n   int age;\n   Student(String name, int a){\n   .name=name;\n   age=a;\n   }\n  }",
+  "question": "class ______{\n   String name;\n   int age;\n   Student(String name, int a){\n   ______.name=name;\n   age=a;\n   }\n  }",
   "options": [],
   "answer": [
    "Student；this"
@@ -1346,7 +1346,7 @@
  },
  {
   "type": "essay",
-  "question": "import java.io.*\n  class Test_1 {\n  private double x;\n   private double y;\n   Test_1(double x, double y) {\n   ; \n   ; \n   }\n  public static void main(String[] args) {\n  Test_1 k=new Tes_1(2.2, 7.8);\n  System.out.println(k.x+ \" \"+k.y );\n  }\n  }\n二、单项选择题（本大题共20小题）",
+  "question": "import java.io.*\n  class Test_1 {\n  private double x;\n   private double y;\n   Test_1(double x, double y) {\n   ______\n   ______\n   }\n  public static void main(String[] args) {\n  Test_1 k=new Tes_1(2.2, 7.8);\n  System.out.println(k.x+ \" \"+k.y );\n  }\n  }",
   "options": [],
   "answer": [
    "(1) this.x=x；(2) this.y=y"
@@ -1729,7 +1729,7 @@
  },
  {
   "type": "essay",
-  "question": "interface Show { void show(); }\n  class A Show{\n   void show() {\n  System.out.println(\"China win!\"); \n  }\n  }",
+  "question": "interface Show { void show(); }\n  class A ______ Show{\n   void show() {\n  System.out.println(\"China win!\"); \n  }\n  }",
   "options": [],
   "answer": [
    "implements"
@@ -1739,7 +1739,7 @@
  },
  {
   "type": "essay",
-  "question": "interface Show { void show(); }\n   class Erase { \n  void erase(){\n   System.out.println(\"I’am in class Erase. \");\n  }\n  }\n   \n  public class Derived extends implements {\n   public void show() {\n  System.out.println(\" China is great!\"); \n  }\n  public static void main(String k[]) {\n   Derived d=new Direved();\n   d.show();\n   d.erase();\n  }\n  }",
+  "question": "interface Show { void show(); }\n   class Erase { \n  void erase(){\n   System.out.println(\"I’am in class Erase. \");\n  }\n  }\n   \n  public class Derived extends ______ implements ______ {\n   public void show() {\n  System.out.println(\" China is great!\"); \n  }\n  public static void main(String k[]) {\n   Derived d=new Direved();\n   d.show();\n   d.erase();\n  }\n  }",
   "options": [],
   "answer": [
    "Erase；Show"
@@ -1749,7 +1749,7 @@
  },
  {
   "type": "essay",
-  "question": "interface Eb{\n   void ff();\n  }\n  public class EC Eb{ //实现接口\n  int a;\n   public EC(int a){\n   ;\n  }\n   void ff( ) \n  { }\n  }",
+  "question": "interface Eb{\n   void ff();\n  }\n  public class EC ______ Eb{ //实现接口\n  int a;\n   public EC(int a){\n   ______\n  }\n   void ff( ) \n  { }\n  }",
   "options": [],
   "answer": [
    "implements；this.a = a;"
@@ -1759,7 +1759,7 @@
  },
  {
   "type": "essay",
-  "question": "class Aa{\n   public abstract void dd();\n  }\n  interface Bb{\n   void ff();\n  }\n  public class CC { //继承类并实现接口\n  public void dd( ) \n  { }\n   void ff( ) \n  { }\n  }",
+  "question": "______ class Aa{\n   public abstract void dd();\n  }\n  interface Bb{\n   void ff();\n  }\n  public class CC ______ { //继承类并实现接口\n  public void dd( ) \n  { }\n  ______ void ff( ) \n  { }\n  }",
   "options": [],
   "answer": [
    "abstract；extends Aa implements Bb；public"
@@ -2069,7 +2069,7 @@
  },
  {
   "type": "essay",
-  "question": "class AA{\n  AA(String a){\n  System.out.println(a);\n  }\n  }\n  class BB AA{\n  BB(String b){\n   ; \n  System.out.println(b);\n  }\n  }",
+  "question": "class AA{\n  AA(String a){\n  System.out.println(a);\n  }\n  }\n  class BB ______ AA{\n  BB(String b){\n   ______\n  System.out.println(b);\n  }\n  }",
   "options": [],
   "answer": [
    "extends；super(b);"
@@ -2079,7 +2079,7 @@
  },
  {
   "type": "essay",
-  "question": "// Inheritance.\n  class Mother{\n   int a;\n  Mother(int a){\n   ;\n  }\n  }\n   \n  class Son extends Mother{ \n   String b;\n   Son(int a, String bb){\n   ;\n   b=bb;\n   }\n  }",
+  "question": "// Inheritance.\n  class Mother{\n   int a;\n  Mother(int a){\n   ______\n  }\n  }\n   \n  class Son extends Mother{ \n   String b;\n   Son(int a, String bb){\n   ______\n   b=bb;\n   }\n  }",
   "options": [],
   "answer": [
    "this.a = a;；super(a);"
@@ -2089,7 +2089,7 @@
  },
  {
   "type": "essay",
-  "question": "// Class inheritance.\n  class Dd{\n  void ff(){\n  System.out.println(\"in Dd\"); \n  }\n  }\n  public class BB extends Dd{\n  int b;\n  BB(int b){\n   ;\n  }\n  void ff(){\n   ; //调用父类的ff()\n  }\n  }",
+  "question": "// Class inheritance.\n  class Dd{\n  void ff(){\n  System.out.println(\"in Dd\"); \n  }\n  }\n  public class BB extends Dd{\n  int b;\n  BB(int b){\n   ______\n  }\n  void ff(){\n   ______ //调用父类的ff()\n  }\n  }",
   "options": [],
   "answer": [
    "this.b = b;；super.ff();"
